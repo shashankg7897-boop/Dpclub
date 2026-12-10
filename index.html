@@ -9,11 +9,10 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="DP Club">
+<meta name="apple-mobile-web-app-title" content="ClubDesk">
 <script>window.__STANDALONE=true</script>
-<script>window.FB_CFG={apiKey:"AIzaSyB4hGDn75pT3ocS2m7CxUaPCfMF1PgxoYQ",authDomain:"dpclub-14515.firebaseapp.com",projectId:"dpclub-14515",storageBucket:"dpclub-14515.firebasestorage.app",messagingSenderId:"892170474414",appId:"1:892170474414:web:2c362e9e5391d8dc1eee3f"}</script>
-<title>DP Club Manager</title>
-<meta name="theme-color" content="#050507">
+<title>ClubDesk</title>
+<meta name="theme-color" content="#080808">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#080808;--surface:#16161a;--raised:#202026;--line:#2e2e36;--border:#6e6e7a;--text:#fff;--soft:#b8b8c2;--muted:#9a9aa6;--red:#c90404;--redtext:#ff6666;--redtint:#2b1212;--ok:#3fd996;--oktint:#0d2f20;--amber:#ffb938;--ambertint:#2c2410;--blue:#7db0ff;--bluetint:#12233a;--gold:#d9b65c;--goldsoft:#7d6b3c;--focus:#7db0ff;--green:#1f7a3d;--num:"Barlow Condensed","Arial Narrow",Inter,system-ui,sans-serif}
@@ -26,7 +25,7 @@
 :root[data-skin="b"][data-theme="light"]{--bg:#edf2ee;--surface:#fff;--raised:#fff;--line:#d2dcd5;--border:#6b8274;--text:#0f1a13;--soft:#3d5044;--muted:#52665a;--redtext:#b80303;--ok:#0a6b43;--green:#1b6b35}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font:400 14px/1.45 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;min-height:100vh}
 button{font-family:inherit;color:inherit;cursor:pointer;transition:transform .12s ease,background-color .2s,border-color .2s}
 button:active:not(:disabled){transform:scale(.97)}
@@ -37,7 +36,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line)}
 header .gut{display:flex;align-items:center;gap:10px;padding-block:10px}
 .tile{width:46px;height:46px;border-radius:12px;background:#080808;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);flex:none}
-.tile img{width:32px}
+.tile img{width:32px;max-height:32px;object-fit:contain}
 .who{flex:1;min-width:0}
 .who h1{margin:0;font-size:17px;line-height:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .who div{font-size:12px;color:var(--muted)}
@@ -231,7 +230,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .tw{overflow-x:auto}
 #toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:40;background:var(--text);color:var(--bg);border-radius:12px;padding:11px 16px;font-weight:600;font-size:13px;max-width:min(92vw,440px);text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.35)}
 .auth{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:16px;padding-block:28px}
-.auth img.lg{width:150px;align-self:center}
+.auth img.lg{width:150px;max-height:150px;object-fit:contain;align-self:center}
 .auth h1{margin:0;text-align:center;font-size:24px;line-height:28px}
 .auth .sub{text-align:center}
 .sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -241,14 +240,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .amt-red{color:var(--redtext)}
 .amt-ok{color:var(--ok)}
 @media (min-width:700px){body{background:var(--bg)}.tabs,header{border-color:var(--line)}}
-/* DP-02 login */
+/* login */
 .lg{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));min-height:100vh}
 .lgm{max-width:390px;margin:0 auto;padding-block:12px 24px;display:flex;flex-direction:column;gap:16px}
 .lgtop{display:flex;justify-content:flex-end}
 .lgicon{width:48px;height:48px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--text);display:flex;align-items:center;justify-content:center;padding:0}
 .lgbrand{display:flex;flex-direction:column;align-items:center;gap:8px}
 .lgtile{background:#080808;border-radius:16px;padding:6px 12px}
-.lgtile img{display:block;width:112px}
+.lgtile img{display:block;width:auto;max-width:150px;height:84px;object-fit:contain}
 .lgbrand span{font-size:12px;font-weight:600;letter-spacing:.3em;padding-left:.3em;color:var(--muted)}
 .lgsec{display:flex;flex-direction:column;gap:16px}
 .lgsec h1{margin:4px 0 0;font-size:22px;line-height:28px}
@@ -280,10 +279,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .lgbanner.warn{background:var(--ambertint);color:var(--amber)}
 .lgbanner.fail{background:var(--redtint);color:var(--redtext)}
 .lgfoot{text-align:center;font-size:12px;color:var(--muted)}
-/* DP-01 splash */
+/* splash */
 #splash{position:fixed;inset:0;z-index:60;background:#080808;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
 #splash[hidden]{display:none}
-#sLogo{width:120px;max-width:60vw;opacity:0}
+#sLogo{width:120px;max-width:60vw;max-height:120px;object-fit:contain;opacity:0}
 #sName{margin-top:17px;padding-left:.32em;font-family:'Barlow Condensed',Inter,sans-serif;font-weight:600;font-size:13px;letter-spacing:.32em;color:#b8b8c2;opacity:0}
 #sTrack{position:relative;width:104px;height:10px;margin-top:28px;opacity:0}
 #sFelt{position:absolute;left:0;right:0;top:4px;height:2px;background:#17772a}
@@ -343,7 +342,7 @@ html.desk .sheet .grab{display:none}
 .flr.running{box-shadow:var(--sh1),var(--rsh)}
 .flr.paused{box-shadow:var(--sh1),var(--ash)}
 .tabs{box-shadow:0 -8px 24px rgba(0,0,0,.30)}
-.tabs a[aria-current="page"] span{box-shadow:0 4px 10px rgba(201,4,4,.40)}
+.tabs a[aria-current="page"] span{box-shadow:0 4px 10px rgba(var(--accrgb,201,4,4),.40)}
 .btn.pri{box-shadow:0 4px 12px rgba(201,4,4,.35),inset 0 1px 0 rgba(255,255,255,.18)}
 .btn.pri:active{transform:translateY(1px);box-shadow:0 1px 3px rgba(201,4,4,.35)}
 .flb{box-shadow:0 2px 6px rgba(0,0,0,.25)}
@@ -372,77 +371,19 @@ html[data-anim="smooth"] .veil{animation:vfade .25s both}html[data-anim="smooth"
 html[data-anim="lively"] .veil{animation:vfade .25s both}html[data-anim="lively"] .sheet{animation:sheetspring .55s cubic-bezier(.34,1.35,.64,1) both}
 html[data-anim="smooth"].desk .sheet,html[data-anim="lively"].desk .sheet{animation-name:vfade}
 @media (prefers-reduced-motion:reduce){html[data-anim="lively"] .flr.running{animation:none}}
-
-/* ===== iPhone-like feel: frosted bars, spring presses, no tap delay ===== */
-body{overscroll-behavior-y:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-a,button,[role="button"],label,.li,.flr,.chip,.btn,.day,.dday{touch-action:manipulation;-webkit-touch-callout:none}
-.tabs,header,.chip,.btn,.tabs a,.flb{-webkit-user-select:none;user-select:none}
-@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  header,.tabs{background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:saturate(1.7) blur(20px);backdrop-filter:saturate(1.7) blur(20px)}
-}
-.sheet .grab,.sheet-h{touch-action:none}
-html:not([data-anim="off"]) .li,html:not([data-anim="off"]) .flr,html:not([data-anim="off"]) .btn,html:not([data-anim="off"]) .chip,html:not([data-anim="off"]) .day,html:not([data-anim="off"]) .dday,html:not([data-anim="off"]) .bkc,html:not([data-anim="off"]) .flb,html:not([data-anim="off"]) .x{transition:transform .38s cubic-bezier(.32,.72,0,1),opacity .2s}
-html:not([data-anim="off"]) .li:active,html:not([data-anim="off"]) .flr:active,html:not([data-anim="off"]) .btn:active,html:not([data-anim="off"]) .chip:active,html:not([data-anim="off"]) .day:active,html:not([data-anim="off"]) .dday:active,html:not([data-anim="off"]) .bkc:active,html:not([data-anim="off"]) .flb:active{transform:scale(.97);transition-duration:.08s}
-html:not([data-anim="off"]) .tabs a{transition:opacity .2s}
-html:not([data-anim="off"]) .tabs a:active{opacity:.55}
-html:not([data-anim="off"]) .sw i{transition:background-color .25s}
-html:not([data-anim="off"]) .sw i::after{transition:transform .32s cubic-bezier(.34,1.5,.64,1),width .18s,background-color .2s}
-html:not([data-anim="off"]) .sw:active i::after{width:26px}
-html:not([data-anim="off"]) .sw:active input:checked+i::after{transform:translateX(14px)}
-html:not([data-anim="off"]) #toast{animation:toastin .4s cubic-bezier(.32,.72,0,1) both}
-@keyframes toastin{from{opacity:0;transform:translateX(-50%) translateY(18px) scale(.95)}to{opacity:1;transform:translateX(-50%)}}
-html[data-anim="smooth"] .sheet{animation:sheetslide .4s cubic-bezier(.32,.72,0,1) both}
-html.dragging,html.dragging *{-webkit-user-select:none!important;user-select:none!important}
-/* ===== rounder corners (all looks) ===== */
-.card,.flr,.bkc,.newbk,.empty,.alc,.rcard{border-radius:24px}
-.hero,.rhero,.stn{border-radius:28px}
-.fst,.kpi,.li,.rk div,.rseg,.dday{border-radius:20px}
-.hsplit div{border-radius:18px}
-.btn,.eye,.icon,.x,.flc,.warn,.info,.err,.lgbanner,.lgbtn,.lgseg button,.lgwrap,.lgwrap input,input,select,textarea,.tabs a,.lgicon{border-radius:16px}
-.tile{border-radius:14px}
-.lgseg{border-radius:22px}.lgtile{border-radius:20px}
-.rseg button{border-radius:14px}
-.sheet,html.desk .sheet{border-radius:30px 30px 0 0}
-#toast{border-radius:18px}
-.tabs{border-radius:26px 26px 0 0;border-top-color:transparent}
-.tabs a span{width:58px;height:32px;border-radius:16px}
-html.desk .tabs{border-radius:0}
-html.desk .tabs a{border-radius:16px}
-html.desk .sheet{border-radius:30px}
-html.desk .tabs a span{width:auto;height:auto}
-/* danger colour stays red in every look */
-:root{--dng:var(--redtext);--dngtint:var(--redtint)}
-.btn.dng{border-color:var(--dng);color:var(--dng)}
-.pill.due{background:var(--dngtint);color:var(--dng);border-color:var(--dng)}
-.trend.dn,.amt-red,.lgerr{color:var(--dng)}
-.err{background:var(--dngtint);border-color:var(--dng);color:var(--dng)}
-.alc{background:var(--dngtint);border-color:var(--dng)}
-.flr.tup{background:var(--dngtint)}
-.lgwrap.bad{border-color:var(--dng)}
-.lgbanner.fail{background:var(--dngtint);color:var(--dng)}
-/* ===== Look C: Purple Night (dark purple, black, light purple) ===== */
-:root[data-skin="c"]{--bg:#050507;--surface:#0e0d12;--raised:#17151e;--line:#2a2535;--border:#7d7690;--text:#f7f2ff;--soft:#cdbfe8;--muted:#ab9dca;--red:#7c3aed;--redtext:#c9abff;--redtint:#1c1230;--dng:#ff6b8a;--dngtint:#2e1223;--gold:#c9abff;--goldsoft:#5d4891;--focus:#c9abff;--green:#7c3aed;--rsh:0 6px 18px rgba(139,92,246,.30)}
-@media (prefers-color-scheme:light){:root[data-skin="c"]:not([data-theme="dark"]){--bg:#f5f4f7;--surface:#fff;--raised:#faf9fc;--line:#e3e0ea;--border:#7f7898;--text:#1a1030;--soft:#443860;--muted:#5d5180;--red:#6d28d9;--redtext:#6d28d9;--redtint:#efe5ff;--dng:#c0124a;--dngtint:#fde8ef;--gold:#5b21b6;--goldsoft:#cdb9f3;--focus:#6d28d9;--green:#6d28d9;--rsh:0 6px 18px rgba(109,40,217,.20)}}
-:root[data-skin="c"][data-theme="light"]{--bg:#f5f4f7;--surface:#fff;--raised:#faf9fc;--line:#e3e0ea;--border:#7f7898;--text:#1a1030;--soft:#443860;--muted:#5d5180;--red:#6d28d9;--redtext:#6d28d9;--redtint:#efe5ff;--dng:#c0124a;--dngtint:#fde8ef;--gold:#5b21b6;--goldsoft:#cdb9f3;--focus:#6d28d9;--green:#6d28d9;--rsh:0 6px 18px rgba(109,40,217,.20)}
-:root[data-skin="c"] .tabs a[aria-current="page"] span{background:linear-gradient(135deg,#9b6bff,#6d28d9);color:#fff;box-shadow:0 5px 14px rgba(124,58,237,.45)}
-:root[data-skin="c"] .btn.pri,:root[data-skin="c"] .lgbtn{background:linear-gradient(135deg,#8b5cf6,#6d28d9);border-color:#6d28d9;color:#fff;box-shadow:0 5px 14px rgba(124,58,237,.38),inset 0 1px 0 rgba(255,255,255,.2)}
-:root[data-skin="c"] .badge{background:#7c3aed}
-:root[data-skin="c"] .lgkeep input,:root[data-skin="c"] input[type=checkbox],:root[data-skin="c"] input[type=radio]{accent-color:#7c3aed}
-:root[data-skin="c"] .tabs{background:var(--surface);box-shadow:0 -10px 28px rgba(0,0,0,.55)}
-:root[data-skin="c"] header{background:var(--bg)}
-:root[data-skin="c"] .tile,:root[data-skin="c"] .lgtile{background:#050507}
-:root[data-skin="c"] .flr.running{box-shadow:var(--sh1),var(--rsh)}
-@keyframes runpc{0%,100%{box-shadow:var(--sh1),0 0 0 0 rgba(139,92,246,0)}50%{box-shadow:var(--sh1),0 0 0 6px rgba(139,92,246,.22)}}
-html[data-skin="c"][data-anim="lively"] .flr.running{animation-name:runpc}
-html.desk[data-skin="c"] .tabs{background:var(--surface);box-shadow:6px 0 24px rgba(60,20,120,.25)}
-html.desk[data-skin="c"] .tabs a[aria-current="page"]{background:var(--redtint)}
-html.desk[data-skin="c"] .tabs a[aria-current="page"] span{background:none!important;box-shadow:none}
+.strow{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--surface)}
+.strate{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+.brrow{display:flex;gap:14px;align-items:center}.brprev{width:84px;height:84px;border-radius:18px;background:#080808;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none}.brprev img{max-width:70px;max-height:70px;object-fit:contain}
+.swr{display:flex;gap:12px;flex-wrap:wrap}.swc{width:40px;height:40px;border-radius:50%;border:3px solid transparent;outline:1px solid var(--border)}.swc[aria-pressed="true"]{border-color:var(--text)}
+.pw{display:block;margin-top:6px;font-size:11px;opacity:.7}
+.btn.pri{box-shadow:0 4px 12px rgba(var(--accrgb,201,4,4),.35),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn.pri:active{box-shadow:0 1px 3px rgba(var(--accrgb,201,4,4),.35)}
 </style>
 <div id="root"></div>
 <div id="veil" class="veil" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT" tabindex="-1"></div></div>
 <div id="alarm" hidden></div>
 <div id="toast" role="status" aria-live="polite" hidden></div>
-<div id="splash" role="img" aria-label="DP Club Manager is loading"><img id="sLogo" src="logo.png" alt=""><div id="sName">CLUB MANAGER</div><div id="sTrack"><span id="sFelt"></span><span id="sBall"><i></i></span></div><div id="sTxt">Loading your club…</div><div id="sCity">Kanpur</div></div>
+<div id="splash" role="img" aria-label="Loading"><img id="sLogo" src="logo.png" alt=""><div id="sName">CLUBDESK</div><div id="sTrack"><span id="sFelt"></span><span id="sBall"><i></i></span></div><div id="sTxt">Loading your club…</div><div id="sCity"></div></div>
 <script>
 "use strict";
 /* ============ helpers ============ */
@@ -511,6 +452,28 @@ async function connect(){
 
 /* ============ money and time ============ */
 const SET=()=>S.cols.settings.main||null;
+const APP='ClubDesk';
+const peekSet=()=>{try{const d=JSON.parse(ls(LSK)||'null');return d&&d.settings&&d.settings.main||null}catch(e){return null}};
+const BRD=()=>(((SET()||peekSet())||{}).brand)||{};
+const brandLogo=()=>BRD().logo||'logo.png';
+const brandName=()=>(((SET()||peekSet())||{}).clubName)||APP;
+const ACCS=['#c90404','#1f5fd1','#1f7a3d','#7a3fd1','#d9650a','#0e8a8a'];
+const slug=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,24)||'club';
+function applyBrand(){
+  const b=BRD(),a=/^#[0-9a-f]{6}$/i.test(b.accent||'')?b.accent:'#c90404',n=parseInt(a.slice(1),16),r=document.documentElement;
+  r.style.setProperty('--red',a);r.style.setProperty('--accrgb',(n>>16)+','+((n>>8)&255)+','+(n&255));
+  document.title=brandName();
+  const sl=document.getElementById('sLogo');if(sl&&sl.getAttribute('src')!==brandLogo())sl.src=brandLogo();
+  const sn=document.getElementById('sName');if(sn)sn.textContent=brandName().toUpperCase();
+  const sc=document.getElementById('sCity');if(sc)sc.textContent=b.city||'';
+}
+function fileToLogo(file){return new Promise((ok,no)=>{
+  if(!file||!/^image\//.test(file.type)){no(new Error('type'));return}
+  const fr=new FileReader();fr.onerror=()=>no(new Error('read'));
+  fr.onload=()=>{const im=new Image();im.onerror=()=>no(new Error('img'));im.onload=()=>{
+    const m=Math.max(im.width,im.height),k=Math.min(1,320/m),w=Math.max(1,Math.round(im.width*k)),h=Math.max(1,Math.round(im.height*k));
+    const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);ok(c.toDataURL('image/png'))};im.src=fr.result};
+  fr.readAsDataURL(file)})}
 const stationById=id=>((SET()||{}).stations||[]).find(x=>x.id===id);
 function playMs(s,now){let t=0;for(const g of s.segs||[]){t+=Math.max(0,(g[1]==null?now:g[1])-g[0])}return t}
 function calc(s,now){
@@ -628,7 +591,7 @@ function closeSheet(){
   S.ui.sheetKind='';$('#veil').hidden=true;document.body.style.overflow='';sheetFn=null;$('#sheet').innerHTML='';
   if(lastFocus&&lastFocus.focus&&document.contains(lastFocus))try{lastFocus.focus()}catch(e){}
 }
-const sheetOpen=()=>!$('#veil').hidden&&!S.ui.closing;
+const sheetOpen=()=>!$('#veil').hidden;
 async function copyText(t,msg){
   try{await navigator.clipboard.writeText(t);toast(msg||'Copied')}
   catch(e){
@@ -646,17 +609,6 @@ const ICON={
   bell:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 1 1 12 0v6l2 2H4zM10 21h4"/></svg>',
   chev:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
 };
-</script>
-<script>
-/* Firebase build only: connect() is replaced. The real code is in pfb.js, which loads last. */
-(function(){
-  const c0=connect;
-  connect=async function(){
-    if(!window.FB_CFG)return c0();
-    if(document.readyState==='loading')await new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true}));
-    return window.__fbConnect();
-  };
-})();
 </script>
 <script>
 /* ============ UPI QR (built in, works offline) ============ */
@@ -734,7 +686,7 @@ const QR=(function(){
 })();
 function upiOk(id){return /^[a-zA-Z0-9._-]{2,64}@[a-zA-Z][a-zA-Z0-9.-]{1,40}$/.test(String(id||'').trim())}
 function upiLink(id,name,paise,note){
-  let u='upi://pay?pa='+encodeURIComponent(String(id).trim())+'&pn='+encodeURIComponent(String(name||'DP Club').slice(0,40));
+  let u='upi://pay?pa='+encodeURIComponent(String(id).trim())+'&pn='+encodeURIComponent(String(name||'Club').slice(0,40));
   if(paise>0)u+='&am='+(paise/100).toFixed(2);
   return u+'&cu=INR&tn='+encodeURIComponent(String(note||'Game bill').slice(0,40));
 }
@@ -914,32 +866,33 @@ function renderView(){
   v.innerHTML=VIEWS[h].body();
 }
 function buildRoot(k){
-  closeSheet();
-  if(k==='loading'){root.innerHTML='<div class="gut auth"><img class="lg" src="logo.png" alt="DP Snooker Club and Cafe"><p class="sub" id="loadmsg" role="status">Opening club data…</p></div>';return}
+  closeSheet();applyBrand();
+  if(k==='loading'){root.innerHTML='<div class="gut auth"><div class="lgtile" style="align-self:center"><img src="'+esc(brandLogo())+'" alt=""></div><p class="sub" id="loadmsg" role="status">Opening club data…</p></div>';return}
   if(k==='setup'){root.innerHTML=setupHTML();return}
   if(k==='login'){root.innerHTML=loginHTML();return}
   const v=SET();
-  root.innerHTML='<header><div class="gut"><div class="tile"><img src="mark.png" alt=""></div><div class="who"><h1>'+esc(v.clubName||'DP Club Manager')+'</h1><div><b id="hRole"></b><span id="hSync"></span></div></div><a class="icon" id="bell" href="#alerts" aria-label="Alerts">'+ICON.bell+'<span class="badge" id="bellN" hidden></span></a></div></header><main class="gut"><div class="view" id="view"></div></main><nav class="tabs" aria-label="Main"><div class="gut" id="tabs"></div></nav>';
+  root.innerHTML='<header><div class="gut"><div class="tile"><img src="'+esc(brandLogo())+'" alt=""></div><div class="who"><h1>'+esc(v.clubName||APP)+'</h1><div><b id="hRole"></b><span id="hSync"></span></div></div><a class="icon" id="bell" href="#alerts" aria-label="Alerts">'+ICON.bell+'<span class="badge" id="bellN" hidden></span></a></div></header><main class="gut"><div class="view" id="view"></div></main><nav class="tabs" aria-label="Main"><div class="gut" id="tabs"></div></nav>';
   renderChrome();
 }
 function renderChrome(){
-  if(curScreen!=='app')return;
+  if(curScreen!=='app')return;applyBrand();
   const h=route(),cur=tabOf(h);
-  const hh=$('header h1');if(hh&&SET())hh.textContent=SET().clubName||'DP Club Manager';const r=$('#hRole');if(r)r.textContent=isOwner()?'Owner':'Staff · '+S.auth.name;
+  const hh=$('header h1');if(hh&&SET())hh.textContent=SET().clubName||APP;const r=$('#hRole');if(r)r.textContent=isOwner()?'Owner':'Staff · '+S.auth.name;
   const sy=$('#hSync');if(sy)sy.innerHTML='<span class="dot'+(S.mode==='cloud'&&!S.failed?'':' off')+'"></span>'+(S.readOnly?'View only':S.mode==='cloud'?'Synced':'This phone only');
   const n=alerts().length,b=$('#bellN');if(b){b.hidden=!n;b.textContent=n>9?'9+':n}
   const t=$('#tabs');if(t)t.innerHTML=TABS().map(x=>'<a href="#'+x[0]+'"'+(x[0]===cur?' aria-current="page"':'')+'><span>'+x[2]+'</span>'+x[1]+'</a>').join('');
 }
+function stRow(n,t){return '<div class="strow" data-strow><div class="grid2"><label class="f">Table name<input name="sn" value="'+esc(n||'')+'" placeholder="e.g. Snooker 1"></label><label class="f">Type<select name="st">'+[['snooker','Snooker'],['pool','Pool'],['ps5','PS5 / Gaming']].map(o=>'<option value="'+o[0]+'"'+(o[0]===t?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></label></div><div class="strate"><label class="f">Rate ₹ per hour<input name="sr" inputmode="decimal" placeholder="Enter rate"></label><button type="button" class="btn dng" data-act="spdel" aria-label="Remove table">Remove</button></div></div>'}
 function setupHTML(){
-  const rows=[['s1','Snooker 1','snooker'],['s2','Snooker 2','snooker'],['s3','Snooker 3','snooker'],['p1','Pool 1','pool'],['ps','PS5','ps5']];
-  return '<div class="gut auth"><img class="lg" src="logo.png" alt="DP Snooker Club and Cafe"><h1>Set up your club</h1><p class="sub">One time only. Rates are yours to set. Nothing is pre-filled.</p>'+
+  return '<div class="gut auth"><div class="lgtile" style="align-self:center"><img id="spLogo" src="'+esc(S.ui.pend||'logo.png')+'" alt=""></div><h1>Set up your club</h1><p class="sub">One time only. Add your club name and logo, your tables and your rates.</p>'+
   (S.readOnly?'<div class="err">You can only view this app right now. Ask the owner to give you edit access.</div>':'')+
+  '<div class="stack"><button type="button" class="btn wide" data-act="splogo">Upload your club logo (optional)</button><input type="file" id="spFile" accept="image/*" hidden></div>'+
   '<form class="card stack" data-form="setup" novalidate>'+
-  '<label class="f">Club name<input name="club" value="DP Snooker Club &amp; Cafe" required></label>'+
+  '<label class="f">Club name<input name="club" placeholder="e.g. Royal Cue Club" required></label>'+
+  '<div class="grid2"><label class="f">City<small>Optional</small><input name="city" placeholder="e.g. Kanpur"></label><label class="f">Tagline<small>Optional</small><input name="tag" placeholder="e.g. Snooker and Cafe"></label></div>'+
   '<label class="f">Owner name<input name="owner" autocomplete="name" required></label>'+'<label class="f">Owner user ID<small>3 to 20 letters or numbers. You type this to sign in.</small><input name="uid" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>'+
   '<label class="f">Owner password<small>At least 6 characters. You need it to open Settings and Reports.</small><input name="pw" type="password" autocomplete="new-password" required></label>'+
-  '<h3>Hourly rate (₹ per hour)</h3>'+
-  rows.map(r=>'<label class="f">'+r[1]+'<input name="r_'+r[0]+'" inputmode="decimal" placeholder="Enter rate" required></label>').join('')+
+  '<h3>Your tables and hourly rate (₹ per hour)</h3><div class="stack" id="stlist">'+stRow('Snooker 1','snooker')+stRow('Snooker 2','snooker')+stRow('Pool 1','pool')+'</div><button type="button" class="btn wide" data-act="spadd">+ Add another table</button>'+
   '<div class="err" id="setupErr" hidden></div>'+
   '<button class="btn pri wide" type="submit"'+(S.readOnly?' disabled':'')+'>Create club</button></form></div>';
 }
@@ -949,7 +902,7 @@ function loginHTML(){
   const o=S.ui.lrole!=='staff',off=S.mode==='cloud'&&navigator.onLine===false;
   return '<div class="lg"><div class="lgm">'+
   '<div class="lgtop"><button type="button" class="lgicon" data-act="ltheme" aria-label="Switch dark or light mode">'+THEME_SVG+'</button></div>'+
-  '<div class="lgbrand"><div class="lgtile"><img src="logo.png" alt="DP Snooker Club and Cafe"></div><span>CLUB MANAGER</span></div>'+
+  '<div class="lgbrand"><div class="lgtile"><img src="'+esc(brandLogo())+'" alt=""></div><span>'+esc(brandName().toUpperCase())+'</span></div>'+
   '<section class="lgsec"><div><h1>Sign in</h1><p class="lgsub">'+(o?'Manage the club, rates and revenue.':'Run the floor and collect payments.')+'</p></div>'+
   '<div class="lgseg" role="group" aria-label="Sign in as"><button type="button" id="lgowner" data-act="lrole" data-v="owner" aria-pressed="'+o+'">Owner</button><button type="button" id="lgstaff" data-act="lrole" data-v="staff" aria-pressed="'+!o+'">Staff</button></div>'+
   (off?'<div class="lgbanner warn" role="status">You are offline. Connect to the internet to sign in.</div>':'')+
@@ -960,7 +913,7 @@ function loginHTML(){
   '<div class="lgfield"><label for="lgSecret">4-digit PIN</label><div class="lgwrap" id="lgSecretWrap"><input id="lgSecret" class="lgpin" name="pw" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" placeholder="Enter PIN"></div><span class="lgerr" id="lgSecretErr" hidden></span></div>')+
   '<div class="lgrow"><label class="lgkeep"><input type="checkbox" name="keep">Keep me signed in</label><button type="button" class="lglink" data-act="lforgot">'+(o?'Forgot password?':'Forgot PIN?')+'</button></div>'+
   '<button type="submit" class="lgbtn" id="lgGo"'+(off?' disabled':'')+'>Sign in as '+(o?'Owner':'Staff')+'</button></form></section>'+
-  '<div class="lgfoot">DP Snooker Club &amp; Cafe, Kanpur</div></div></div>';
+  '<div class="lgfoot">'+esc([BRD().tag,BRD().city].filter(Boolean).join(' · '))+'<span class="pw">Powered by ClubDesk</span></div></div></div>';
 }
 function paintLoginBtn(){
   const b=$('#lgGo');if(!b)return;const o=S.ui.lrole!=='staff';
@@ -1270,11 +1223,11 @@ VIEWS.more={body(){
   (isOwner()?it('staff','Staff and permissions','Add staff, reset PIN, choose what staff can do')+it('backup','Backup and Excel export','Download a backup file, restore it, export to Excel')+it('prefs','Settings','Club, rates, billing rules, data'):'')+
   '<button class="li" data-act="theme"><div class="sp"><b>Look and theme</b><small>Dark or light. Black and red or Baize green. This phone only.</small></div>'+ICON.chev+'</button>'+
   '<button class="li" data-act="anim"><div class="sp"><b>Animations</b><small>Page slide and swipe. Now: '+capA(animMode())+'</small></div>'+ICON.chev+'</button>'+
-  (window.__bip?'<button class="li" data-act="install"><div class="sp"><b>Install app</b><small>Add DP Club Manager to this device like a normal app</small></div>'+ICON.chev+'</button>':'')+
+  (window.__bip?'<button class="li" data-act="install"><div class="sp"><b>Install app</b><small>Add '+esc(brandName())+' to this device like a normal app</small></div>'+ICON.chev+'</button>':'')+
   '<button class="li" data-act="desk"><div class="sp"><b>Desktop mode</b><small>Side menu and wide layout for laptop or computer. Now: '+({auto:'Auto',on:'On',off:'Off'})[ls('dp.desk')||'auto']+'</small></div>'+ICON.chev+'</button>'+
   '<button class="li" data-act="help"><div class="sp"><b>How this app works</b><small>Billing, bookings, sync</small></div>'+ICON.chev+'</button>'+
   '<button class="li" data-act="logout"><div class="sp"><b>Sign out</b><small>Running games keep running</small></div></button></div>'+
-  '<p class="note">'+(S.mode==='cloud'?(S.readOnly?'View only. You can see data but not change it.':'Data is saved online with Firebase and shared with everyone who signs in to this app.'):'Data is saved only on this phone and browser. To share across phones, open the link while signed in to Claude.')+'</p>';
+  '<p class="note">'+(S.mode==='cloud'?(S.readOnly?'View only. You can see data but not change it.':'Data is saved online and shared with everyone who opens this link while signed in to Claude.'):'Data is saved only on this phone and browser. To share across phones, open the link while signed in to Claude.')+'</p>';
 }};
 VIEWS.alerts={body(){
   const a=alerts(),lg=Object.values(S.cols.log).sort((x,y)=>y.t-x.t).slice(0,60);
@@ -1297,20 +1250,23 @@ VIEWS.prefs={body(){
   const v=SET();
   return '<div><a class="note" href="#more">‹ More</a><h2>Settings</h2><p class="sub">Changes save as you type or tap away.</p></div>'+
   '<div class="card stack"><h3>Club</h3><label class="f">Club name<input data-on="set" data-k="clubName" value="'+esc(v.clubName||'')+'"></label><label class="f">UPI ID <small>(a QR with the bill amount is made from this)</small><input data-on="set" data-k="upi" value="'+esc(v.upi||'')+'" placeholder="name@bank" autocapitalize="off"></label></div>'+
+  '<div class="card stack"><h3>Branding</h3><div class="brrow"><div class="brprev"><img src="'+esc(brandLogo())+'" alt=""></div><div class="stack" style="flex:1"><button class="btn" data-act="brpick">Upload club logo</button>'+(BRD().logo?'<button class="btn" data-act="brdel">Remove logo</button>':'')+'</div></div><input type="file" id="brFile" accept="image/*" hidden>'+
+  '<label class="f">Tagline <small>(shown on the sign in screen)</small><input data-on="brset" data-k="tag" value="'+esc(BRD().tag||'')+'" placeholder="e.g. Snooker, Pool and Cafe"></label><label class="f">City<input data-on="brset" data-k="city" value="'+esc(BRD().city||'')+'" placeholder="e.g. Kanpur"></label>'+
+  '<h3>Brand colour</h3><div class="swr">'+ACCS.map(c=>'<button type="button" class="swc" data-act="bracc" data-v="'+c+'" style="background:'+c+'" aria-label="Colour '+c+'" aria-pressed="'+((BRD().accent||'#c90404')===c)+'"></button>').join('')+'</div><p class="note">Your logo and colour show on the opening screen, the sign in screen and the top bar. The home screen icon is set when the app is published.</p></div>'+
   '<div class="stack"><h3>Tables and hourly rates</h3><p class="note">A new rate applies to games started after the change. Running games keep their old rate.</p>'+(v.stations||[]).map(stationEditor).join('')+'<button class="btn wide" data-act="addst">+ Add table</button></div>'+
   '<div class="card stack"><h3>Billing and alerts</h3><label class="f">Bill amount<select data-on="set" data-k="round"><option value="exact"'+(v.round!=='rupee'?' selected':'')+'>Exact to the paisa (recommended)</option><option value="rupee"'+(v.round==='rupee'?' selected':'')+'>Round game charge to nearest rupee</option></select></label>'+
   '<label class="f">Business day starts at<select data-on="set" data-k="dayStart" data-n="1">'+[0,1,2,3,4,5,6,7,8,9,10,11].map(h=>'<option value="'+h+'"'+(dayStartH()===h?' selected':'')+'>'+(h===0?'12:00 AM (midnight)':h+':00 AM')+'</option>').join('')+'</select><small>Late night games after midnight count in the previous day until this time.</small></label>'+
   '<label class="f">Hold a booking for (minutes)<input data-on="set" data-k="holdMin" data-n="1" inputmode="numeric" value="'+(v.holdMin||15)+'"></label><label class="f">Alert when a game runs longer than (hours)<input data-on="set" data-k="longHrs" data-n="1" inputmode="decimal" value="'+(v.longHrs||3)+'"></label></div>'+
-  '<div class="card stack"><h3>Security</h3><button class="btn wide" data-act="chpw">Change owner password</button><p class="note">This sign in keeps casual users out. It is not bank-level security.</p></div>'+
-  '<div class="card stack"><h3>Data</h3><button class="btn wide" data-act="pdf" data-v="all">Download all sessions (PDF)</button><button class="btn dng wide" data-act="wipe">Erase all data</button><p class="note">'+(S.mode==='cloud'?'Saved online. Shared with everyone who signs in to this app.':'Saved only on this phone. Open the link while signed in to Claude to save online and share.')+'</p></div>';
+  '<div class="card stack"><h3>Security</h3><button class="btn wide" data-act="chpw">Change owner user ID or password</button><p class="note">This sign in keeps casual users out. It is not bank-level security.</p></div>'+
+  '<div class="card stack"><h3>Data</h3><button class="btn wide" data-act="pdf" data-v="all">Download all sessions (PDF)</button><button class="btn dng wide" data-act="wipe">Erase all data</button><p class="note">'+(S.mode==='cloud'?'Saved online.':'Saved only on this phone. Download a backup regularly (More, then Backup).')+'</p></div>';
 }};
 </script>
 <script>
 /* ============ theme (per phone) ============ */
 function applyTheme(){
-  const d=document.documentElement,m=ls('dp.mode')||'auto',k=ls('dp.skin')||'c';
+  const d=document.documentElement,m=ls('dp.mode')||'auto',k=ls('dp.skin')||'a';
   if(m==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',m);
-  if(k==='b'||k==='c')d.setAttribute('data-skin',k);else d.removeAttribute('data-skin');
+  if(k==='b')d.setAttribute('data-skin','b');else d.removeAttribute('data-skin');
   applyDesk();
 }
 function applyDesk(){
@@ -1323,15 +1279,15 @@ function deskSheet(){
   openSheet('Desktop mode','<div class="stack"><div class="seg">'+ch('auto','Auto')+ch('on','On')+ch('off','Off')+'</div><p class="note"><b>Auto</b>: side menu and wide layout on a laptop or computer screen, normal layout on a phone.<br><b>On</b>: use the wide layout on any screen 800 pixels or wider, such as a tablet held sideways.<br><b>Off</b>: always the phone layout.</p><p class="note">Saved on this device only. Your data is not affected.</p></div>');
 }
 function themeSheet(){
-  const m=ls('dp.mode')||'auto',k=ls('dp.skin')||'c';
+  const m=ls('dp.mode')||'auto',k=ls('dp.skin')||'a';
   const ch=(a,v,t,cur)=>'<button class="chip" data-act="'+a+'" data-v="'+v+'" aria-pressed="'+(cur===v)+'">'+t+'</button>';
-  openSheet('Look and theme','<div class="stack"><h3>Mode</h3><div class="seg">'+ch('tmode','auto','Match phone',m)+ch('tmode','dark','Dark',m)+ch('tmode','light','Light',m)+'</div><h3>Look</h3><div class="seg">'+ch('tskin','c','Purple Night',k)+ch('tskin','a','Black and Red',k)+ch('tskin','b','Baize Green',k)+'</div><p class="note">Saved on this phone only.</p></div>');
+  openSheet('Look and theme','<div class="stack"><h3>Mode</h3><div class="seg">'+ch('tmode','auto','Match phone',m)+ch('tmode','dark','Dark',m)+ch('tmode','light','Light',m)+'</div><h3>Look</h3><div class="seg">'+ch('tskin','a','Black and Red',k)+ch('tskin','b','Baize Green',k)+'</div><p class="note">Saved on this phone only.</p></div>');
 }
 function helpSheet(){
   openSheet('How this app works','<div class="stack"><div class="t2"><span>Billing</span></div><p class="note" style="margin-top:-6px">Each game is billed on exact playing time, counted in seconds. The amount is never rounded up unless the owner turns on rounding. Paused time is not billed.</p>'+
   '<div class="t2"><span>Running games</span></div><p class="note" style="margin-top:-6px">A game is saved with its start time. Closing the page or restarting the phone does not stop it. The timer is worked out from the saved time.</p>'+
   '<div class="t2"><span>Bookings</span></div><p class="note" style="margin-top:-6px">Added by hand. Two bookings cannot overlap on the same table. A late booking is flagged after the hold time and the owner or staff can mark no-show.</p>'+
-  '<div class="t2"><span>Sync</span></div><p class="note" style="margin-top:-6px">'+(S.mode==='cloud'?'Data is stored online. Every phone that signs in to this app sees the same tables and timers.':'Right now data is stored only on this phone. Open the link while signed in to Claude to store online and share.')+'</p></div>');
+  '<div class="t2"><span>Sync</span></div><p class="note" style="margin-top:-6px">'+(S.mode==='cloud'?'Data is stored online. Phones that open this link signed in to Claude with edit access see the same tables and timers.':'Right now data is stored only on this phone. Open the link while signed in to Claude to store online and share.')+'</p></div>');
 }
 
 /* ============ actions ============ */
@@ -1348,7 +1304,7 @@ const ACT={
   lrole(el){if(lbusy)return;S.ui.lrole=el.dataset.v;S.ui.lu=($('#lgUser')||{}).value||S.ui.lu;curScreen='';renderView()},
   lshow(el){const i=$('#lgSecret'),s=i.type==='password';i.type=s?'text':'password';el.textContent=s?'Hide':'Show';el.setAttribute('aria-pressed',s)},
   ltheme(){const d=document.documentElement,cur=d.getAttribute('data-theme'),dark=cur?cur==='dark':!matchMedia('(prefers-color-scheme: light)').matches;ls('dp.mode',dark?'light':'dark');applyTheme()},
-  lforgot(){const o=S.ui.lrole!=='staff';openSheet(o?'Reset your password':'Reset your PIN','<div class="stack"><p class="note" style="font-size:14px">'+(o?'Open Settings on any phone where you are still signed in as Owner and choose Change owner password. If no phone is signed in, ask the person who set up this app to help you.':'Ask the owner to set a new PIN for you from More, then Staff.')+'</p><button class="btn pri wide" data-act="close">Got it</button></div>')},
+  lforgot(){const o=S.ui.lrole!=='staff';openSheet(o?'Reset your password':'Reset your PIN','<div class="stack"><p class="note" style="font-size:14px">'+(o?'Open Settings on any phone where you are still signed in as Owner and choose Change owner user ID or password. If no phone is signed in, ask the person who set up this app to help you.':'Ask the owner to set a new PIN for you from More, then Staff.')+'</p><button class="btn pri wide" data-act="close">Got it</button></div>')},
   start(el){
     const st=stationById(el.dataset.st);if(!st)return;
     if(sessions().some(x=>x.station===st.id&&x.status!=='ended')){toast('This table already has a running game');return}
@@ -1397,10 +1353,16 @@ const ACT={
   theme(){themeSheet()},
   tmode(el){ls('dp.mode',el.dataset.v);applyTheme();themeSheet()},
   tskin(el){ls('dp.skin',el.dataset.v);applyTheme();themeSheet()},
+  brpick(){const i=$('#brFile');if(i)i.click()},
+  brdel(){upd('settings','main',o=>{o.brand=o.brand||{};o.brand.logo=null});applyBrand();renderView();toast('Logo removed')},
+  bracc(el){upd('settings','main',o=>{o.brand=o.brand||{};o.brand.accent=el.dataset.v});applyBrand();renderView();toast('Colour saved')},
+  splogo(){const i=$('#spFile');if(i)i.click()},
+  spadd(){const l=$('#stlist');if(l)l.insertAdjacentHTML('beforeend',stRow('','snooker'))},
+  spdel(el){const r=el.closest('[data-strow]');if($$('[data-strow]').length>1&&r)r.remove();else toast('Keep at least one table')},
   help(){helpSheet()},
   logout(){authSave(null);curScreen='';location.hash='#floor';renderView()},
   addst(){openSheet('Add table','<form class="stack" data-form="addst" novalidate><label class="f">Name<input name="n" required></label><label class="f">Type<select name="t"><option value="snooker">Snooker</option><option value="pool">Pool</option><option value="ps5">PS5 / Gaming</option></select></label><label class="f">Rate ₹ per hour<input name="r" inputmode="decimal" required></label><div class="err" id="fErr" hidden></div><button class="btn pri wide" type="submit">Add table</button></form>')},
-  chpw(){openSheet('Change owner password','<form class="stack" data-form="chpw" novalidate><label class="f">Current password<input name="o" type="password" autocomplete="current-password" required></label><label class="f">User ID<input name="u" autocapitalize="none" spellcheck="false" value="'+esc(ownerId())+'" required></label><label class="f">New password <small>Leave empty to keep the same. At least 6 characters.</small><input name="n" type="password" autocomplete="new-password"></label><label class="f">New password again<input name="n2" type="password" autocomplete="new-password"></label><div class="err" id="fErr" hidden></div><button class="btn pri wide" type="submit">Save</button></form>')},
+  chpw(){openSheet('Change owner user ID or password','<form class="stack" data-form="chpw" novalidate><label class="f">Current password<input name="o" type="password" autocomplete="current-password" required></label><label class="f">User ID<input name="u" autocapitalize="none" spellcheck="false" value="'+esc(ownerId())+'" required></label><label class="f">New password <small>Leave empty to keep the same. At least 6 characters.</small><input name="n" type="password" autocomplete="new-password"></label><label class="f">New password again<input name="n2" type="password" autocomplete="new-password"></label><div class="err" id="fErr" hidden></div><button class="btn pri wide" type="submit">Save</button></form>')},
   wipe(){openSheet('Erase all data','<form class="stack" data-form="wipe" novalidate><div class="err">This deletes every game, booking and activity record. Tables, rates and staff stay. This cannot be undone.</div><label class="f">Type RESET to confirm<input name="w" autocomplete="off"></label><div class="err" id="fErr" hidden></div><button class="btn dng wide" type="submit">Erase everything</button></form>')}
 };
 document.addEventListener('click',e=>{
@@ -1418,12 +1380,16 @@ const FORM={
     if(!club||!owner)return showErr('Enter club name and your name.');
     if(!/^[a-z0-9._-]{3,20}$/.test(oid))return showErr('User ID must be 3 to 20 letters or numbers (no spaces).');
     if(pw.length<6)return showErr('Password needs at least 6 characters.');
-    const ids=[['s1','Snooker 1','snooker'],['s2','Snooker 2','snooker'],['s3','Snooker 3','snooker'],['p1','Pool 1','pool'],['ps','PS5','ps5']],stn=[];
-    for(const r of ids){const v=num(g('r_'+r[0]));if(!(v>0))return showErr('Enter the hourly rate for '+r[1]+'.');stn.push({id:r[0],name:r[1],type:r[2],rate:v,on:true})}
+    const stn=[];
+    const rws=[...f.querySelectorAll('[data-strow]')];
+    if(!rws.length)return showErr('Add at least one table.');
+    for(let i=0;i<rws.length;i++){const r=rws[i],n=r.querySelector('[name=sn]').value.trim(),v=num(r.querySelector('[name=sr]').value);
+      if(!n)return showErr('Enter a name for every table.');if(!(v>0))return showErr('Enter the hourly rate for '+n+'.');
+      stn.push({id:'t'+(i+1),name:n,type:r.querySelector('[name=st]').value,rate:v,on:true})}
     const salt=uid(),hash=await sha(pw,salt);
     if(!put('secret','owner',{salt,hash}))return;
-    put('settings','main',{clubName:club,owner,ownerId:oid,round:'exact',holdMin:15,longHrs:3,dayStart:6,perms:{reports:false,revenue:false,discount:false,cancelBooking:true,extras:true},stations:stn,created:Date.now()});
-    authSave({role:'owner',name:owner,t:Date.now()});curScreen='';logit('Club created');renderView();
+    put('settings','main',{clubName:club,brand:{logo:S.ui.pend||null,tag:g('tag'),city:g('city'),accent:'#c90404'},owner,ownerId:oid,round:'exact',holdMin:15,longHrs:3,dayStart:6,perms:{reports:false,revenue:false,discount:false,cancelBooking:true,extras:true},stations:stn,created:Date.now()});
+    S.ui.pend=null;authSave({role:'owner',name:owner,t:Date.now()});curScreen='';logit('Club created');renderView();
   },
   async login(f){
     if(lbusy||lwait)return;
@@ -1556,6 +1522,14 @@ document.addEventListener('input',e=>{
   else if(t.id==='cq'){S.ui.cQ=t.value;const l=$('#lst');if(l)l.innerHTML=VIEWS.customers.list()}
   else if(t.dataset&&t.dataset.qr){const bx=$('#upiBox');if(bx)bx.innerHTML=upiBox(paise$(t.value),S.ui.ck&&sheetOpen()&&S.ui.sheetKind==='cust'?'Pending dues':'Game bill')}
 });
+document.addEventListener('change',async e=>{
+  const t=e.target;if(!t||(t.id!=='brFile'&&t.id!=='spFile')||!t.files||!t.files[0])return;
+  const file=t.files[0];t.value='';
+  try{const d=await fileToLogo(file);
+    if(t.id==='spFile'){S.ui.pend=d;const p=$('#spLogo');if(p)p.src=d;toast('Logo added')}
+    else{upd('settings','main',o=>{o.brand=o.brand||{};o.brand.logo=d});applyBrand();renderView();toast('Logo saved')}
+  }catch(x){toast('Could not use that file. Choose a PNG or JPG image.')}
+});
 document.addEventListener('change',e=>{
   const t=e.target,on=t.dataset&&t.dataset.on;
   if(t.id==='bd'){if(t.value){S.ui.bDate=t.value;renderView()}return}
@@ -1566,6 +1540,7 @@ document.addEventListener('change',e=>{
     if(k==='clubName'&&!String(v).trim()){toast('Club name cannot be empty');return}
     upd('settings','main',o=>{o[k]=v});toast('Saved');
   }else if(on==='perm'){upd('settings','main',o=>{o.perms=o.perms||{};o.perms[t.dataset.k]=t.checked});toast('Saved')}
+  else if(on==='brset'){upd('settings','main',o=>{o.brand=o.brand||{};o.brand[t.dataset.k]=t.value.trim()});applyBrand();toast('Saved')}
   else{
     const box=t.closest('[data-sid]');if(!box)return;const id=box.dataset.sid;
     if(on==='stRate'){const v=t.value.trim()===''?null:num(t.value);if(v!==null&&!(v>0)){toast('Rate must be more than 0');return}upd('settings','main',o=>{o.stations.find(x=>x.id===id).rate=v});toast('Rate saved. Applies to new games.')}
@@ -1574,9 +1549,10 @@ document.addEventListener('change',e=>{
   }
 });
 
-/* ============ DP-01 splash, plays once on every open ============ */
+/* ============ splash, plays once on every open ============ */
 (function(){
   const sp=document.getElementById('splash');if(!sp)return;
+  try{applyBrand()}catch(e){}
   const c=x=>Math.max(0,Math.min(1,x)),out=x=>1-Math.pow(1-c(x),3),io=x=>(1-Math.cos(Math.PI*c(x)))/2,g=id=>document.getElementById(id);
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,DUR=reduce?1.2:2.2;
   function draw(t){
@@ -1638,12 +1614,12 @@ Object.assign(ACT,{
   limset(el){const id=el.dataset.id,v=+el.dataset.v,s=S.cols.sessions[id];if(!s||!(v>0))return;const sec=calc(s,Date.now()).sec;if(upd('sessions',id,o=>{o.lim=sec+v;delete o.ack})){logit('Set '+Math.round(v/60)+' min limit on '+(stationById(s.station)||{}).name);if(sheetOpen()&&S.ui.sheetKind==='sess')refreshSess()}},
   limoff(el){const id=el.dataset.id;if(upd('sessions',id,o=>{o.lim=0;delete o.ack})){if(sheetOpen()&&S.ui.sheetKind==='sess')refreshSess();tickLimits(Date.now())}},
   alarmack(el){const id=el.dataset.id;upd('sessions',id,o=>{o.ack=+o.lim||0});tickLimits(Date.now())},
-  async bkdl(){if(!isOwner())return;const ok=await saveFile('DP-backup-'+dstr(Date.now())+'.json',backupJson(),true);if(ok){ls('dp.lastBackup',String(Date.now()));toast('Backup ready');renderView()}},
+  async bkdl(){if(!isOwner())return;const ok=await saveFile(slug(brandName())+'-backup-'+dstr(Date.now())+'.json',backupJson(),true);if(ok){ls('dp.lastBackup',String(Date.now()));toast('Backup ready');renderView()}},
   async xldl(){
     if(!isOwner())return;const f=$('#xf').value,t=$('#xt').value,e=$('#fErr');
     const bad=m=>{e.textContent=m;e.hidden=false};e.hidden=true;
     if(!f||!t)return bad('Choose both dates.');if(f>t)return bad('The From date must be before the To date.');
-    const sheets=excelSheets(f,t);await saveFile('DP-Club-'+f+'-to-'+t+'.xlsx',xlsxBuild(sheets),false);
+    const sheets=excelSheets(f,t);await saveFile(slug(brandName())+'-'+f+'-to-'+t+'.xlsx',xlsxBuild(sheets),false);
   },
   rstgo(){
     if(!isOwner()||!S.ui.rst)return;const c=S.ui.rst.collections;let n=0,skip=0;
@@ -1662,7 +1638,7 @@ document.addEventListener('change',async e=>{
     if(!o||o.app!=='dp-club-manager'||!o.collections||typeof o.collections!=='object')throw new Error('bad');
     S.ui.rst=o;const n=k=>Object.keys(o.collections[k]||{}).length;
     openSheet('Restore backup','<div class="stack"><div class="t2"><span>Club</span><b>'+esc(o.club||'')+'</b></div><div class="t2"><span>Backup taken</span><b>'+(o.exported?esc(dtl(Date.parse(o.exported))):'')+'</b></div><div class="t2"><span>Games</span><b>'+n('sessions')+'</b></div><div class="t2"><span>Bookings</span><b>'+n('bookings')+'</b></div><div class="t2"><span>Staff</span><b>'+n('staff')+'</b></div><div class="t2"><span>Activity records</span><b>'+n('log')+'</b></div><div class="warn">Records with the same ID will be replaced. Settings from the file replace current settings (rates, permissions). Nothing is deleted.</div><button class="btn pri wide" data-act="rstgo">Restore now</button><button class="btn wide" data-act="close">Cancel</button></div>');
-  }catch(x){toast('This is not a valid DP Club backup file.')}
+  }catch(x){toast('This is not a valid ClubDesk backup file.')}
 });
 </script>
 <script>
@@ -1713,7 +1689,7 @@ function pdfTable(o){
   o.rows.forEach((r,i)=>row(r,i,false));
   if(o.totals&&o.rows.length){y-=2;row(o.totals,0,true,'0.86 g')}
   const n=pages.length;
-  pages.forEach((p,i)=>{ops=p;T(M,14,'DP Club Manager',7,false,'0.5 g');const s='Page '+(i+1)+' of '+n;T(W-M-pdfW(s,7,false),14,s,7,false,'0.5 g')});
+  pages.forEach((p,i)=>{ops=p;T(M,14,brandName(),7,false,'0.5 g');const s='Page '+(i+1)+' of '+n;T(W-M-pdfW(s,7,false),14,s,7,false,'0.5 g')});
   const objs=[];
   objs.push('<</Type/Catalog/Pages 2 0 R>>');
   objs.push('<</Type/Pages/Kids['+pages.map((p,i)=>(5+2*i)+' 0 R').join(' ')+']/Count '+n+'>>');
@@ -1738,7 +1714,7 @@ function gamesPdf(list,label){
     return[dstr(s.startedAt),tm(s.startedAt),tm(s.endedAt),st?st.name:'',s.player||'Guest',s.phone||'',hms(b.sec),String(s.rate),pdfM(b.game),pdfM(b.extras),pdfM(b.disc),pdfM(b.total),pdfM(b.paid),pdfM(b.due),[...new Set((s.pays||[]).map(p=>String(p.m).toUpperCase()))].join('+')]});
   const ml=['cash','upi','card'].filter(k=>sum.m[k]).map(k=>k.toUpperCase()+' Rs. '+pdfM(sum.m[k])).join('     ');
   return pdfTable({
-    club:(SET()||{}).clubName||'DP Club Manager',title:'Games report',sub:label,when:dstr(Date.now())+', '+tm(Date.now()),
+    club:(SET()||{}).clubName||APP,title:'Games report',sub:label,when:dstr(Date.now())+', '+tm(Date.now()),
     summary:[['Games',String(sum.n)],['Time played',hms(sum.sec)],['Billed','Rs. '+pdfM(sum.total)],['Received','Rs. '+pdfM(sum.paid)],['Still due','Rs. '+pdfM(sum.due)]],
     line:ml?'Received by:  '+ml+'.   Amounts in the table are in rupees. Playing time is exact to the second.':'Amounts in the table are in rupees. Playing time is exact to the second.',
     cols:[{h:'Date',w:52},{h:'Start',w:40},{h:'End',w:40},{h:'Table',w:56},{h:'Player',w:76},{h:'Mobile',w:62},{h:'Time played',w:54},{h:'Rate/hr',w:34,al:'r'},{h:'Game',w:48,al:'r'},{h:'Extras',w:44,al:'r'},{h:'Discount',w:44,al:'r'},{h:'Total',w:52,al:'r'},{h:'Received',w:52,al:'r'},{h:'Due',w:46,al:'r'},{h:'Paid by',w:44}],
@@ -1750,7 +1726,7 @@ Object.assign(ACT,{
     const k=el.dataset.v,[a,b]=range(k);
     const l=sessions().filter(s=>s.status==='ended'&&s.endedAt>=a&&s.endedAt<b).sort((x,y)=>x.startedAt-y.startedAt);
     if(!l.length){toast('No finished games in this period');return}
-    const ok=await saveFile('DP-games-'+k+'-'+dstr(Date.now())+'.pdf',gamesPdf(l,RLAB[k]),false);
+    const ok=await saveFile(slug(brandName())+'-games-'+k+'-'+dstr(Date.now())+'.pdf',gamesPdf(l,RLAB[k]),false);
     if(ok)toast('PDF saved');
   }
 });
@@ -1759,8 +1735,7 @@ Object.assign(ACT,{
 /* ============ Animations and swipe between pages ============ */
 const ANIMS=['off','calm','smooth','lively'];
 const ANIM_DESC={off:'No animation.',calm:'Pages and sheets fade in. Nothing moves sideways. Lightest on older phones.',smooth:'Pages slide left or right. Cards rise in one by one, bars grow and the red tab glides.',lively:'Like Smooth with a small bounce. Revenue counts up and the running table pulses.'};
-const IOS='cubic-bezier(.32,.72,0,1)';
-const ANE={calm:'ease-out',smooth:IOS,lively:'cubic-bezier(.34,1.3,.64,1)'};
+const ANE={calm:'ease-out',smooth:'cubic-bezier(.2,.8,.2,1)',lively:'cubic-bezier(.34,1.4,.64,1)'};
 const animMode=()=>{const v=ls('dp.anim');return ANIMS.includes(v)?v:(matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'smooth')};
 const swipeOn=()=>ls('dp.swipe')!=='0';
 const capA=s=>s[0].toUpperCase()+s.slice(1);
@@ -1820,20 +1795,12 @@ renderView=function(){
     an.push(nv.animate([{opacity:0},{opacity:1}],{duration:240,easing:ANE.calm}));
     an.push(old.animate([{opacity:1},{opacity:0}],{duration:200,easing:ANE.calm,fill:'forwards'}));
   }else{
-    const L=mode==='lively',ms=L?520:380,PAR=.3;
-    nv.style.cssText+=';position:relative;background:var(--bg);min-height:'+old.offsetHeight+'px';
-    old.style.background='var(--bg)';
-    const top=dir>0?nv:old;top.style.zIndex=2;(dir>0?old:nv).style.zIndex=1;top.style.boxShadow='-12px 0 28px rgba(0,0,0,.28)';
-    if(dir>0){
-      an.push(nv.animate([{transform:'translateX('+dist+'px)'},{transform:'none'}],{duration:ms,easing:L?ANE.lively:IOS}));
-      an.push(old.animate([{transform:'none',opacity:1},{transform:'translateX('+(-dist*PAR)+'px)',opacity:.45}],{duration:ms,easing:IOS,fill:'forwards'}));
-    }else{
-      an.push(old.animate([{transform:'none'},{transform:'translateX('+dist+'px)'}],{duration:ms,easing:IOS,fill:'forwards'}));
-      an.push(nv.animate([{transform:'translateX('+(-dist*PAR)+'px)',opacity:.45},{transform:'none',opacity:1}],{duration:ms,easing:IOS}));
-    }
+    const L=mode==='lively';
+    an.push(old.animate([{transform:'none',opacity:1},{transform:'translateX('+(-dir*dist*.6)+'px)',opacity:0,offset:.7},{transform:'translateX('+(-dir*dist)+'px)',opacity:0}],{duration:L?440:340,easing:ANE.smooth,fill:'forwards'}));
+    an.push(nv.animate([{transform:'translateX('+(dir*dist)+'px)',opacity:0},{transform:'translateX('+(dir*dist*.4)+'px)',opacity:1,offset:.5},{transform:'none',opacity:1}],{duration:L?560:340,easing:L?ANE.lively:ANE.smooth}));
     animEnter(nv,mode);
   }
-  const end=()=>{an.forEach(a=>{try{a.cancel()}catch(e){}});old.remove();nv.style.cssText='';const m=nv.parentElement;if(m)m.style.position='';noteShown()};
+  const end=()=>{an.forEach(a=>{try{a.cancel()}catch(e){}});old.remove();nv.style.animation='';const m=nv.parentElement;if(m)m.style.position='';noteShown()};
   const my=anEnd=()=>end();
   Promise.all(an.map(a=>a.finished)).then(()=>{if(anEnd===my){anEnd=null;end()}}).catch(()=>{});
 };
@@ -1851,149 +1818,75 @@ renderChrome=function(){
   if(mode==='lively'){const s=n.querySelector('svg');s&&s.animate([{transform:'scale(.6)'},{transform:'scale(1)'}],{duration:420,easing:ANE.lively})}
 };
 
-/* swipe: the page follows the finger like an iPhone (Smooth, Lively); Off and Calm switch on release.
-   On a sub page (Customers, Staff ...) swipe right from the left edge goes back. */
+/* swipe: the page follows the finger (Smooth, Lively); Off and Calm switch on release */
 let drag=null,suppressUntil=0;
-function neighborKey(dir){
-  const h=route(),t=tabOf(h);
-  if(h!==t)return dir<0?t:null;
-  const ks=tabKeys(),i=ks.indexOf(t)+dir;return(i>=0&&i<ks.length)?ks[i]:null;
-}
 function canSwipe(e){
   if(!swipeOn()||curScreen!=='app'||sheetOpen())return false;
   const v=$('#view'),mn=document.querySelector('main');if(!v||!mn||!mn.contains(e.target))return false;
   let h;try{h=route()}catch(x){return false}
-  if(h!==tabOf(h)&&e.clientX>36)return false;
+  if(h!==tabOf(h))return false;
   if(e.target.closest('input,textarea,select,[contenteditable],button[data-act="rr"]'))return false;
   for(let n=e.target;n&&n!==mn;n=n.parentElement){const cs=getComputedStyle(n);if(/(auto|scroll)/.test(cs.overflowX)&&n.scrollWidth>n.clientWidth+2)return false}
   return true;
 }
-/* p = how far the top page has travelled, 0 to 1. dir 1: next page slides over the current one. dir -1: current page slides away to show the previous one. */
-function place(d,p){
-  const D=d.D,v=d.v,nb=d.nb;
-  if(!nb){v.style.transform='translateX('+(d.dir*-1*Math.abs(d.px))+'px)';return}
-  p=Math.max(0,Math.min(1.04,p));
-  if(d.dir>0){nb.style.transform='translateX('+((1-p)*D)+'px)';v.style.transform='translateX('+(-.3*D*Math.min(p,1))+'px)';v.style.opacity=String(1-.55*Math.min(p,1))}
-  else{v.style.transform='translateX('+(p*D)+'px)';nb.style.transform='translateX('+(-.3*D*(1-Math.min(p,1)))+'px)';nb.style.opacity=String(.45+.55*Math.min(p,1))}
-}
 function ensureNb(d,dir){
   if(d.dir===dir)return;
   if(d.nb){d.nb.remove();d.nb=null}
-  d.dir=dir;d.v.style.opacity='';d.v.style.transform='';
-  const key=neighborKey(dir);if(!key)return;
+  d.dir=dir;
+  const ks=tabKeys(),i=ks.indexOf(tabOf(route()))+dir;if(i<0||i>=ks.length)return;
   const v=d.v,main=v.parentElement;main.style.position='relative';d.D=v.offsetWidth+24;
-  v.style.position='relative';v.style.background='var(--bg)';v.style.minHeight=v.offsetHeight+'px';
   const nb=document.createElement('div');nb.id='view';nb.className=v.className;nb.setAttribute('aria-hidden','true');nb.inert=true;
-  nb.style.cssText='position:absolute;left:'+v.offsetLeft+'px;top:'+v.offsetTop+'px;width:'+v.offsetWidth+'px;pointer-events:none;background:var(--bg);min-height:'+v.offsetHeight+'px';
-  nb.innerHTML=VIEWS[key].body();d.key=key;
-  const top=dir>0?nb:v,bot=dir>0?v:nb;top.style.zIndex=2;bot.style.zIndex=1;top.style.boxShadow='-12px 0 28px rgba(0,0,0,.28)';
-  v.after(nb);d.nb=nb;place(d,0);
+  nb.style.cssText='position:absolute;left:'+v.offsetLeft+'px;top:'+v.offsetTop+'px;width:'+v.offsetWidth+'px;animation:none;pointer-events:none;transform:translateX('+(dir*d.D)+'px)';
+  nb.innerHTML=VIEWS[ks[i]].body();d.key=ks[i];v.after(nb);d.nb=nb;
 }
-function resetDrag(d){
-  const v=d.v;v.style.cssText='';if(d.nb){d.nb.remove();d.nb=null}
-  const m=v.parentElement;if(m)m.style.position='';noteShown();
-}
-function animP(from,to,ms,ease,step,done){
-  const t0=performance.now();
-  const f=t=>{const k=Math.min(1,(t-t0)/ms);step(from+(to-from)*ease(k));if(k<1)requestAnimationFrame(f);else done()};
-  requestAnimationFrame(f);
-}
-const easeOut=k=>1-Math.pow(1-k,4),easeBack=k=>{const c=1.5,x=k-1;return 1+(c+1)*x*x*x+c*x*x};
 document.addEventListener('pointerdown',e=>{
   if(e.button>0||!canSwipe(e))return;
   settleAnim();
-  drag={id:e.pointerId,x:e.clientX,y:e.clientY,on:false,px:0,dx:0,dir:0,nb:null,vx:0,lx:e.clientX,lt:performance.now(),v:$('#view'),D:0,key:null};
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,on:false,px:0,dx:0,dir:0,nb:null,vx:0,lx:e.clientX,lt:performance.now(),v:$('#view'),D:0};
 },true);
 document.addEventListener('pointermove',e=>{
   const d=drag;if(!d||e.pointerId!==d.id)return;
   const dx=e.clientX-d.x,dy=e.clientY-d.y;
   if(!d.on){
-    if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.4){d.on=true;document.documentElement.classList.add('dragging')}
+    if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.4){d.on=true}
     else{if(Math.abs(dy)>12)drag=null;return}
   }
   d.dx=dx;
   const now=performance.now(),dt=now-d.lt;if(dt>0){d.vx=.6*d.vx+.4*((e.clientX-d.lx)/dt);d.lx=e.clientX;d.lt=now}
   const mode=animMode();if(mode!=='smooth'&&mode!=='lively')return;
   noteHidden();ensureNb(d,dx<0?1:-1);
-  d.px=dx;
-  if(d.nb)place(d,Math.abs(dx)/d.D);
-  else d.v.style.transform='translateX('+(dx*.28)+'px)';
+  d.px=d.nb?dx:dx*.28;
+  d.v.style.transform='translateX('+d.px+'px)';
+  if(d.nb)d.nb.style.transform='translateX('+(d.dir*d.D+d.px)+'px)';
 });
 function endDrag(e){
   const d=drag;if(!d||(e&&e.pointerId!==d.id))return;
   drag=null;if(!d.on)return;
   suppressUntil=performance.now()+160;
-  const mode=animMode(),L=mode==='lively';
+  const mode=animMode(),L=mode==='lively',ks=tabKeys();
   if(mode!=='smooth'&&mode!=='lively'){
-    const dir=d.dx<0?1:-1,key=neighborKey(dir);
-    if((Math.abs(d.dx)>70||Math.abs(d.vx)>.5)&&key)location.hash='#'+key;
+    const dir=d.dx<0?1:-1,i=ks.indexOf(tabOf(route()))+dir;
+    if((Math.abs(d.dx)>70||Math.abs(d.vx)>.5)&&i>=0&&i<ks.length)location.hash='#'+ks[i];
     return;
   }
-  if(!d.nb){
-    animP(Math.abs(d.px)*.28,0,L?520:320,L?easeBack:easeOut,x=>{d.v.style.transform='translateX('+(Math.sign(d.px)*x)+'px)'},()=>resetDrag(d));
-    return;
-  }
-  const p0=Math.abs(d.px)/d.D,commit=p0>.25||(-d.dir*d.vx)>.45;
+  const v=d.v,nb=d.nb,D=d.D,commit=nb&&(Math.abs(d.px)>D*.25||(-d.dir*d.vx)>.45);
   if(commit){
-    const key=d.key,done=()=>resetDrag(d);
+    const ms=Math.max(200,360*(1-Math.abs(d.px)/D));
+    const a=v.animate([{transform:'translateX('+d.px+'px)'},{transform:'translateX('+(-d.dir*D)+'px)'}],{duration:ms,easing:ANE.smooth,fill:'forwards'});
+    const b=nb.animate([{transform:'translateX('+(d.dir*D+d.px)+'px)'},{transform:'none'}],{duration:ms,easing:L?ANE.lively:ANE.smooth,fill:'forwards'});
+    const key=d.key;
+    const done=()=>{try{a.cancel();b.cancel()}catch(x){}nb.remove();v.style.transform='';v.parentElement&&(v.parentElement.style.position='');noteShown()};
     pendingCommit=done;skipAnim=true;
-    animP(p0,1,Math.max(200,380*(1-p0)),L?easeBack:easeOut,x=>place(d,x),()=>{location.hash='#'+key;setTimeout(()=>{if(pendingCommit===done){pendingCommit=null;done()}},500)});
+    Promise.all([a.finished,b.finished]).then(()=>{location.hash='#'+key;setTimeout(()=>{if(pendingCommit===done){pendingCommit=null;done()}},500)}).catch(()=>{});
   }else{
-    animP(p0,0,L?520:340,L?easeBack:easeOut,x=>place(d,x),()=>resetDrag(d));
+    const ms=L?520:320;
+    const a=v.animate([{transform:'translateX('+d.px+'px)'},{transform:'none'}],{duration:ms,easing:L?ANE.lively:ANE.smooth,fill:'forwards'});
+    const b=nb&&nb.animate([{transform:'translateX('+(d.dir*D+d.px)+'px)'},{transform:'translateX('+(d.dir*D)+'px)'}],{duration:ms,easing:ANE.smooth,fill:'forwards'});
+    a.finished.then(()=>{try{a.cancel();b&&b.cancel()}catch(x){}v.style.transform='';nb&&nb.remove();v.parentElement&&(v.parentElement.style.position='');noteShown()}).catch(()=>{});
   }
 }
-const undrag=()=>setTimeout(()=>{if(!drag&&!sd)document.documentElement.classList.remove('dragging')},0);
-document.addEventListener('pointerup',e=>{endDrag(e);undrag()},true);document.addEventListener('pointercancel',e=>{endDrag(e);undrag()},true);
+document.addEventListener('pointerup',endDrag,true);document.addEventListener('pointercancel',endDrag,true);
 document.addEventListener('click',e=>{if(performance.now()<suppressUntil){e.stopPropagation();e.preventDefault()}},true);
-
-/* bottom sheets: slide away when closed, drag down to dismiss */
-let closing=null,sd=null;
-function resetSheetStyle(){S.ui.closing=false;const sh=$('#sheet'),ve=$('#veil');if(sh)sh.style.transform='';if(ve){ve.style.opacity='';ve.style.pointerEvents=''}}
-function cancelClosing(){if(closing){const c=closing;closing=null;c()}}
-function fitSheetTouch(){const sh=$('#sheet');if(sh)sh.style.touchAction=sh.scrollHeight>sh.clientHeight+2?'':'none'}
-const _os=openSheet;openSheet=function(){cancelClosing();resetSheetStyle();_os.apply(this,arguments);fitSheetTouch()};
-const _ss=setSheet;setSheet=function(){_ss.apply(this,arguments);fitSheetTouch()};
-const _cs=closeSheet;
-closeSheet=function(now){
-  const ve=$('#veil'),sh=$('#sheet');
-  if(ve.hidden||closing||now===true||animMode()==='off'){cancelClosing();resetSheetStyle();_cs();return}
-  const mode=animMode(),ms=mode==='calm'?180:260;
-  const from=sh.style.transform||'none',fo=ve.style.opacity===''?1:+ve.style.opacity;
-  ve.style.pointerEvents='none';
-  const a=sh.animate(mode==='calm'?[{opacity:1},{opacity:0}]:[{transform:from},{transform:'translateY(100%)'}],{duration:ms,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
-  const b=ve.animate([{opacity:fo},{opacity:0}],{duration:ms,easing:'ease-in',fill:'forwards'});
-  const cancel=()=>{try{a.cancel();b.cancel()}catch(e){}resetSheetStyle()};
-  closing=cancel;S.ui.closing=true;
-  Promise.all([a.finished,b.finished]).then(()=>{if(closing===cancel){closing=null;cancel();_cs()}}).catch(()=>{});
-};
-document.addEventListener('pointerdown',e=>{
-  const sh=$('#sheet'),ve=$('#veil');
-  if(closing||!sh||!ve||ve.hidden||animMode()==='off'||!sh.contains(e.target)||sh.scrollTop>0||e.button>0)return;
-  if(e.target.closest('input,textarea,select,[contenteditable]'))return;
-  sd={id:e.pointerId,x:e.clientX,y:e.clientY,on:false,dy:0,vy:0,ly:e.clientY,lt:performance.now()};
-},true);
-document.addEventListener('pointermove',e=>{
-  const d=sd;if(!d||e.pointerId!==d.id)return;
-  const sh=$('#sheet'),ve=$('#veil'),dy=e.clientY-d.y,dx=e.clientX-d.x;
-  if(!d.on){
-    if(dy>10&&dy>Math.abs(dx)*1.5){d.on=true;document.documentElement.classList.add('dragging');try{sh.setPointerCapture(e.pointerId)}catch(x){}}
-    else{if(Math.abs(dx)>12||dy<-8)sd=null;return}
-  }
-  const now=performance.now(),dt=now-d.lt;if(dt>0){d.vy=.6*d.vy+.4*((e.clientY-d.ly)/dt);d.ly=e.clientY;d.lt=now}
-  d.dy=Math.max(0,dy);sh.style.transform='translateY('+d.dy+'px)';ve.style.opacity=String(1-Math.min(.85,d.dy/Math.max(200,sh.offsetHeight)));
-});
-function endSheetDrag(e){
-  const d=sd;if(!d||(e&&e.pointerId!==d.id))return;
-  sd=null;if(!d.on)return;
-  suppressUntil=performance.now()+160;
-  const sh=$('#sheet'),ve=$('#veil');
-  if(d.dy>110||d.vy>.6){closeSheet();return}
-  const L=animMode()==='lively',cur=sh.style.transform,fo=+ve.style.opacity||1;
-  const a=sh.animate([{transform:cur},{transform:'none'}],{duration:L?460:320,easing:L?ANE.lively:IOS});
-  ve.animate([{opacity:fo},{opacity:1}],{duration:260});
-  sh.style.transform='';ve.style.opacity='';
-}
-document.addEventListener('pointerup',e=>{endSheetDrag(e);undrag()},true);document.addEventListener('pointercancel',e=>{endSheetDrag(e);undrag()},true);
 
 /* More > Animations */
 function animSheet(){
@@ -2009,300 +1902,7 @@ Object.assign(ACT,{
 });
 </script>
 <script>
-/* ============ Firebase build: shared club data + real sign-in ============
-   Owner signs in as owner@dpclub.app. Each staff member has their own Firebase user (alias@dpclub.app).
-   Billing, timers, bookings and screens are unchanged: this file only swaps where data is stored and how sign-in is checked. */
-(function(){
-if(!window.FB_CFG)return;
-const CFG=window.FB_CFG,V='10.14.1',BASE='https://www.gstatic.com/firebasejs/'+V+'/';
-const DOMAIN='@dpclub.app',OWNER_ID='owner',PWX='-dpclub';
-let A=null,F=null,AU=null,app=null,db=null,auth=null,sec=null,unsubs=[],first=null,slowT=0;
-S.fb=true;S.fbBoot=true;S.fbUser=null;S.fbSrv={};S.fbPend={};S.fbSlow=false;
-const FBCOLS=COLS.filter(c=>c!=='secret');
-const NOACC='Your access is switched off or not set up. Ask the owner.';
-
-/* Firestore refuses arrays inside arrays (our game segments are [[start,end],...]), so store them as {_a:[start,end]} */
-const enc=v=>Array.isArray(v)?v.map(x=>Array.isArray(x)?{_a:enc(x)}:enc(x)):(v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,enc(x)])):v);
-const dec=v=>Array.isArray(v)?v.map(dec):(v&&typeof v==='object'?(Object.keys(v).length===1&&Array.isArray(v._a)?dec(v._a):Object.fromEntries(Object.entries(v).map(([k,x])=>[k,dec(x)]))):v);
-
-function fbFail(e,c){
-  S.failed=true;const code=(e&&e.code)||'';
-  toast(code==='permission-denied'?'Not allowed to save this. Ask the owner.':'Could not save. Check internet and try again.');
-  changed();
-}
-/* the same small interface the app already uses (collection().doc().set/delete, onSnapshot, get) */
-const adapter={collection(c){return{
-  doc(id){return{
-    set(o){F.setDoc(F.doc(db,c,id),enc(o)).catch(e=>fbFail(e,c));return Promise.resolve()},
-    delete(){F.deleteDoc(F.doc(db,c,id)).catch(e=>fbFail(e,c));return Promise.resolve()}
-  }},
-  get(){return F.getDocs(F.collection(db,c)).then(sn=>({docs:sn.docs.map(d=>({id:d.id,data:()=>dec(d.data())}))}))}
-}}};
-
-async function loadSdk(){
-  if(A)return true;
-  try{
-    const [a,f,u]=await Promise.all([import(BASE+'firebase-app.js'),import(BASE+'firebase-firestore.js'),import(BASE+'firebase-auth.js')]);
-    app=a.initializeApp(CFG);
-    try{db=f.initializeFirestore(app,{experimentalForceLongPolling:true,ignoreUndefinedProperties:true,localCache:f.persistentLocalCache({tabManager:f.persistentMultipleTabManager()})})}catch(e){db=f.getFirestore(app)}
-    auth=u.getAuth(app);A=a;F=f;AU=u;
-    AU.onAuthStateChanged(auth,onAuth);
-    return true;
-  }catch(e){return false}
-}
-
-function ownerMail(u){return !!u&&String(u.email||'').toLowerCase()===OWNER_ID+DOMAIN}
-function localPart(u){return String((u&&u.email)||'').toLowerCase().split('@')[0]}
-
-function stopData(){unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[]}
-function startData(){
-  stopData();S.db=adapter;S.fbSrv={};S.fbPend={};S.fbSlow=false;clearTimeout(slowT);slowT=setTimeout(()=>{if(S.fbUser&&!S.fbSrv.settings){S.fbSlow=true;curScreen='';renderView();renderChrome()}},12000);
-  COLS.forEach(c=>{S.cols[c]={};S.loaded[c]=(c==='secret')});
-  FBCOLS.forEach(c=>{
-    unsubs.push(F.onSnapshot(F.collection(db,c),{includeMetadataChanges:true},sn=>{
-      const m={};sn.docs.forEach(d=>{m[d.id]={...dec(d.data()),id:d.id}});
-      S.cols[c]=m;S.loaded[c]=true;S.fbSrv[c]=!sn.metadata.fromCache;S.fbPend[c]=sn.metadata.hasPendingWrites;
-      if(!sn.metadata.fromCache&&navigator.onLine!==false)S.failed=false;
-      resolveAuth();changed();
-    },e=>{
-      S.loaded[c]=true;
-      if(e&&e.code==='permission-denied'){denyAccess(NOACC);return}
-      S.failed=true;changed();
-    }));
-  });
-}
-function denyAccess(msg){
-  S.ui.lmsg=msg||'';
-  if(auth)AU.signOut(auth).catch(()=>{});
-}
-/* decides owner or staff from who signed in; staff must have an active record made by the owner */
-function resolveAuth(){
-  const u=S.fbUser;if(!u)return;
-  if(ownerMail(u)){
-    if(S.auth||!S.loaded.settings)return;
-    const v=SET();authSave({role:'owner',name:(v&&v.owner)||'Owner',t:Date.now(),keep:true});curScreen='';renderView();return;
-  }
-  if(!S.fbSrv.staff)return;
-  const x=S.cols.staff[localPart(u)];
-  if(!x||x.active===false){denyAccess(NOACC);return}
-  if(S.auth&&S.auth.role==='staff'&&S.auth.staffId===x.id)return;
-  authSave({role:'staff',name:x.name,staffId:x.id,t:Date.now(),keep:true});curScreen='';renderView();
-}
-function onAuth(user){
-  S.fbBoot=false;
-  if(user){S.fbUser=user;S.auth=null;startData()}
-  else{
-    stopData();S.fbUser=null;S.db=null;authSave(null);
-    COLS.forEach(c=>{S.cols[c]={};S.loaded[c]=true});
-  }
-  curScreen='';renderView();renderChrome();
-  if(first){const r=first;first=null;r()}
-}
-window.__fbConnect=function(){
-  S.mode='cloud';
-  return new Promise(async res=>{
-    first=res;
-    const ok=await loadSdk();
-    if(!ok){
-      S.fbBoot=false;S.failed=true;S.ui.lmsg='Cannot reach the server. Check your internet and open the app again.';
-      COLS.forEach(c=>S.loaded[c]=true);curScreen='';renderView();first=null;res();
-    }
-  });
-};
-
-/* ---------- screens ---------- */
-screenKind=function(){
-  if(S.fbBoot)return'loading';
-  if(!S.fbUser)return'login';
-  if(!S.loaded.settings)return'loading';
-  if(!SET())return(ownerMail(S.fbUser)&&S.fbSrv.settings)?'setup':'loading';
-  if(!S.auth)return'loading';
-  return'app';
-};
-const _br=buildRoot;
-buildRoot=function(k){
-  _br(k);
-  if(k==='login'&&S.ui.lmsg){lalert(S.ui.lmsg);S.ui.lmsg=''}
-  if(k==='loading'&&S.fbUser&&S.loaded.settings&&!SET()){const t=$('#loadmsg');if(t){if(!S.fbSrv.settings){if(S.fbSlow)t.textContent='Cannot reach the server yet. Check your internet. Your club data is safe, nothing is lost.'}else if(!ownerMail(S.fbUser))t.textContent='The owner has not set up the club yet.'}}
-  if(k==='loading'&&S.fbUser&&!S.loaded.settings&&S.fbSlow){const t=$('#loadmsg');if(t)t.textContent='Cannot reach the server yet. Check your internet. Your club data is safe, nothing is lost.'}
-};
-const _sh=setupHTML;
-setupHTML=function(){
-  return _sh().replace(/<label class="f">Owner user ID.*?<\/label>/,'').replace(/<label class="f">Owner password.*?<\/label>/,'');
-};
-const _rc=renderChrome;
-renderChrome=function(){
-  _rc.apply(this,arguments);
-  const sy=$('#hSync');
-  if(sy&&S.fbUser){const off=navigator.onLine===false,pend=Object.values(S.fbPend||{}).some(Boolean);sy.innerHTML='<span class="dot'+(off||S.failed||pend?' off':'')+'"></span>'+(off?'Offline, will sync':S.failed?'Not synced':pend?'Saving...':'Synced')}
-};
-const netChg=()=>{try{renderChrome();if(curScreen==='login'){curScreen='';renderView()}}catch(e){}};
-addEventListener('online',()=>{S.failed=false;netChg()});
-addEventListener('offline',netChg);
-
-/* ---------- sign in ---------- */
-function authMsg(e){
-  const c=(e&&e.code)||'';
-  if(c==='auth/network-request-failed'||c==='unavailable'||c==='sdk')return'Cannot reach the server. Check your internet and try again.';
-  if(c==='auth/too-many-requests')return'Too many tries from this device. Wait a few minutes and try again.';
-  return'Something went wrong. Try again.';
-}
-FORM.login=async function(f){
-  if(lbusy||lwait)return;
-  const role=S.ui.lrole==='staff'?'staff':'owner',o=role==='owner';
-  const uid=f.elements.uid.value.trim().toLowerCase(),pw=f.elements.pw.value,keep=f.elements.keep.checked;
-  S.ui.lu=f.elements.uid.value.trim();
-  lfield('User','');lfield('Secret','');lalert('');
-  let fi=null;
-  if(!uid){lfield('User','Enter your user ID.');fi='#lgUser'}
-  if(o?!pw:!/^\d{4}$/.test(pw)){lfield('Secret',o?'Enter your password.':'Enter your 4-digit PIN.');fi=fi||'#lgSecret'}
-  if(fi){$(fi).focus();return}
-  lbusy=true;paintLoginBtn();
-  let bad=false,msg=null;
-  try{
-    if(!(await loadSdk()))throw{code:'sdk'};
-    try{await AU.setPersistence(auth,keep?AU.browserLocalPersistence:AU.browserSessionPersistence)}catch(e){}
-    let email=null;
-    if(o){if(uid===OWNER_ID)email=OWNER_ID+DOMAIN;else bad=true}
-    else{
-      const s=await F.getDoc(F.doc(db,'ids',uid));
-      if(s.exists()&&s.data()&&s.data().fe)email=s.data().fe+DOMAIN;else bad=true;
-    }
-    if(email)await AU.signInWithEmailAndPassword(auth,email,o?pw:pw+PWX);
-  }catch(e){
-    const c=(e&&e.code)||'';
-    if(c==='auth/invalid-credential'||c==='auth/wrong-password'||c==='auth/user-not-found'||c==='auth/invalid-email')bad=true;
-    else msg=authMsg(e);
-  }
-  lbusy=false;
-  if(!bad&&!msg){tries[role]=5;location.hash='#floor';paintLoginBtn();return}
-  if(msg){paintLoginBtn();lalert(msg);return}
-  tries[role]--;const s=$('#lgSecret');if(s)s.value='';
-  if(tries[role]>0){lalert('User ID or '+(o?'password':'PIN')+' is not correct. '+tries[role]+(tries[role]===1?' try':' tries')+' left.'+(o?' The owner user ID is: owner':''));paintLoginBtn();if(s)s.focus()}
-  else lockLogin();
-  paintLoginBtn();
-};
-const _lo=ACT.logout;
-ACT.logout=function(){_lo.apply(this,arguments);if(auth)AU.signOut(auth).catch(()=>{})};
-ACT.lforgot=function(){
-  const o=S.ui.lrole!=='staff';
-  openSheet(o?'Reset your password':'Reset your PIN','<div class="stack"><p class="note" style="font-size:14px">'+(o?'If you are still signed in as Owner on any device, open More, then Staff and settings, and choose Change password. If not, open the Firebase console, go to Authentication, then Users, delete owner@dpclub.app and add it again with a new password.':'Ask the owner to set a new PIN for you from More, then Staff.')+'</p><button class="btn pri wide" data-act="close">Got it</button></div>');
-};
-
-/* ---------- first time club setup (owner is already signed in) ---------- */
-FORM.setup=async function(f){
-  const g=n=>f.elements[n].value.trim();
-  const club=g('club'),owner=g('owner');
-  if(!club||!owner)return showErr('Enter club name and your name.');
-  const ids=[['s1','Snooker 1','snooker'],['s2','Snooker 2','snooker'],['s3','Snooker 3','snooker'],['p1','Pool 1','pool'],['ps','PS5','ps5']],stn=[];
-  for(const r of ids){const v=num(g('r_'+r[0]));if(!(v>0))return showErr('Enter the hourly rate for '+r[1]+'.');stn.push({id:r[0],name:r[1],type:r[2],rate:v,on:true})}
-  put('settings','main',{clubName:club,owner,ownerId:OWNER_ID,round:'exact',holdMin:15,longHrs:3,dayStart:6,perms:{reports:false,revenue:false,discount:false,cancelBooking:true,extras:true},stations:stn,created:Date.now()});
-  authSave({role:'owner',name:owner,t:Date.now(),keep:true});curScreen='';logit('Club created');renderView();
-};
-
-/* ---------- staff: each person gets their own Firebase user ---------- */
-const rnd=()=>Math.random().toString(36).slice(2,6).padEnd(4,'x');
-async function mkUser(fe,pin){
-  if(!sec){sec=A.initializeApp(CFG,'sec')}
-  let a2;try{a2=AU.initializeAuth(sec,{persistence:AU.inMemoryPersistence})}catch(e){a2=AU.getAuth(sec)}
-  try{await AU.createUserWithEmailAndPassword(a2,fe+DOMAIN,pin+PWX)}
-  finally{try{await AU.signOut(a2)}catch(e){}}
-}
-const idDoc=u=>F.doc(db,'ids',u);
-const staffErr=e=>{const c=(e&&e.code)||'';return c==='auth/network-request-failed'?'Cannot reach the server. Check your internet and try again.':c==='auth/email-already-in-use'?'This user ID could not be created. Try another one.':c==='permission-denied'?'Not allowed. Only the owner can do this.':'Could not save. Try again.'};
-const idOk=u=>/^[a-z0-9._-]{3,20}$/.test(u);
-async function idTaken(u,exceptId){
-  if(u===OWNER_ID||Object.values(S.cols.staff).some(x=>x.id!==exceptId&&(x.uid||'').toLowerCase()===u))return true;
-  const s=await F.getDoc(idDoc(u));return s.exists();
-}
-FORM.staffnew=async function(f){
-  if(!isOwner()||f.dataset.busy)return;
-  const n=f.elements.n.value.trim(),u=f.elements.u.value.trim().toLowerCase(),p=f.elements.p.value;
-  if(!n)return showErr('Enter name.');
-  if(!idOk(u))return showErr('User ID must be 3 to 20 letters or numbers (no spaces).');
-  if(!/^\d{4}$/.test(p))return showErr('PIN must be exactly 4 digits.');
-  f.dataset.busy=1;
-  try{
-    if(await idTaken(u))return showErr('This user ID is already used. Choose another.');
-    const fe=u+'-'+rnd();
-    try{await mkUser(fe,p)}catch(e){return showErr(staffErr(e))}
-    put('staff',fe,{name:n,uid:u,fe,active:true});
-    F.setDoc(idDoc(u),{fe}).catch(e=>fbFail(e,'ids'));
-    logit('Added staff '+n);closeSheet();toast('Staff added. User ID: '+u);
-  }catch(e){showErr(staffErr(e))}
-  finally{delete f.dataset.busy}
-};
-/* a PIN cannot be changed for another person, so the staff member gets a fresh sign-in record and the old one stops working */
-FORM.staffpin=async function(f){
-  if(!isOwner()||f.dataset.busy)return;
-  const p=f.elements.p.value,x=S.cols.staff[f.dataset.id];
-  if(!/^\d{4}$/.test(p))return showErr('PIN must be exactly 4 digits.');
-  if(!x||!x.uid)return showErr('This staff record was restored from a backup. Add the person again as new staff.');
-  f.dataset.busy=1;
-  try{
-    const fe=x.uid+'-'+rnd();
-    try{await mkUser(fe,p)}catch(e){return showErr(staffErr(e))}
-    const nx={...x};delete nx.id;nx.fe=fe;
-    put('staff',fe,nx);drop('staff',x.id);
-    F.setDoc(idDoc(x.uid),{fe}).catch(er=>fbFail(er,'ids'));
-    logit('Reset a staff PIN');closeSheet();toast('PIN changed');
-  }catch(e){showErr(staffErr(e))}
-  finally{delete f.dataset.busy}
-};
-FORM.staffuid=async function(f){
-  if(!isOwner()||f.dataset.busy)return;
-  const u=f.elements.u.value.trim().toLowerCase(),id=f.dataset.id,x=S.cols.staff[id];
-  if(!idOk(u))return showErr('User ID must be 3 to 20 letters or numbers (no spaces).');
-  if(!x||!x.fe)return showErr('This staff record was restored from a backup. Add the person again as new staff.');
-  if(u===(x.uid||'').toLowerCase()){closeSheet();return}
-  f.dataset.busy=1;
-  try{
-    if(await idTaken(u,id))return showErr('This user ID is already used. Choose another.');
-    const old=x.uid;
-    upd('staff',id,o=>{o.uid=u});
-    F.setDoc(idDoc(u),{fe:x.fe}).catch(er=>fbFail(er,'ids'));
-    if(old)F.deleteDoc(idDoc(old)).catch(()=>{});
-    logit('Changed a staff user ID');closeSheet();toast('User ID saved');
-  }catch(e){showErr(staffErr(e))}
-  finally{delete f.dataset.busy}
-};
-
-/* ---------- owner password ---------- */
-ACT.chpw=function(){
-  openSheet('Change owner password','<form class="stack" data-form="chpw" novalidate><label class="f">Current password<input name="o" type="password" autocomplete="current-password" required></label><label class="f">New password <small>At least 6 characters.</small><input name="n" type="password" autocomplete="new-password" required></label><label class="f">Repeat new password<input name="n2" type="password" autocomplete="new-password" required></label><div class="err" id="fErr" hidden></div><button class="btn pri wide" type="submit">Save password</button></form>');
-};
-FORM.chpw=async function(f){
-  if(!isOwner()||!auth||!auth.currentUser||f.dataset.busy)return;
-  const cur=f.elements.o.value,n=f.elements.n.value;
-  if(!cur)return showErr('Enter your current password.');
-  if(n.length<6)return showErr('New password needs at least 6 characters.');
-  if(n!==f.elements.n2.value)return showErr('New passwords do not match.');
-  f.dataset.busy=1;
-  try{
-    const u=auth.currentUser;
-    await AU.reauthenticateWithCredential(u,AU.EmailAuthProvider.credential(u.email,cur));
-    await AU.updatePassword(u,n);
-    logit('Owner password changed');closeSheet();toast('Password changed');
-  }catch(e){
-    const c=(e&&e.code)||'';
-    showErr(c==='auth/invalid-credential'||c==='auth/wrong-password'?'Current password is wrong.':authMsg(e));
-  }finally{delete f.dataset.busy}
-};
-
-/* ---------- restoring an old backup: staff cannot be restored (they need Firebase users), owner id is fixed ---------- */
-const _rg=ACT.rstgo;
-ACT.rstgo=function(){
-  const r=S.ui.rst;
-  if(r&&r.collections){
-    r.collections.staff={};
-    const m=r.collections.settings&&r.collections.settings.main;if(m)m.ownerId=OWNER_ID;
-  }
-  return _rg.apply(this,arguments);
-};
-})();
-</script>
-<script>
-/* ===== firebase extras: downloads, install, offline, storage safety ===== */
+/* ===== standalone extras: downloads, install, offline, storage safety ===== */
 function dlBlob(name,data,type){
   const b=new Blob([data],{type:type||'application/octet-stream'}),u=URL.createObjectURL(b),a=document.createElement('a');
   a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
